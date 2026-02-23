@@ -1,0 +1,73 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+uv.lock
+
+# Model weights & checkpoints
+checkpoints/
+*.safetensors
+*.bin
+*.pt
+
+# WandB
+wandb/
+
+# Data cache
+.cache/
+*.arrow
+
+# IDE
+.vscode/
+.idea/
+
+# Conda
+.conda/
+*.conda
+
+# Data & results
+data/*.parquet
+logs/
+
+# results/ holds the raw training outputs (evals, checkpoints, train.log
+# per run) that we don't want to commit. Keep only the aggregated summary
+# CSVs that the figure pipeline reads from.
+results/*
+!results/summary.csv
+!results/multidim_summary.csv
+
+# LaTeX build artifacts
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.log
+paper/**/*.out
+paper/**/*.pdf
+paper/.!*
+
+# Cloud credentials (never commit)
+rootkey.csv
+*.pem
+*.key
+
+# Agent tooling
+.claude/
+
+# Terraform
+cloud/terraform/.terraform/
+cloud/terraform/*.tfstate
+cloud/terraform/*.tfstate.backup
+cloud/terraform/.terraform.lock.hcl
+
+# Git worktrees
+.worktrees/
+
+# OS
+.DS_Store
+Thumbs.db
