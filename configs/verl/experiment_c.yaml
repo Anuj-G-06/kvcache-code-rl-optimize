@@ -1,0 +1,19 @@
+# Experiment C: VERL + FP8 KV Cache
+#
+# Quantises KV cache from BF16 to FP8 E4M3, halving memory footprint.
+# NVIDIA validated <1% accuracy loss on coding benchmarks.
+#
+# Expected: 2x KV cache memory reduction, enables larger batches.
+
+defaults:
+  - base
+
+trainer:
+  experiment_name: experiment_c
+
+actor_rollout_ref:
+  rollout:
+    enable_prefix_caching: false
+    enforce_eager: false
+    kv_cache_dtype: fp8_e4m3       # <-- key difference from A
+    gpu_memory_utilization: 0.7

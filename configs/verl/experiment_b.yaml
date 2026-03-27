@@ -1,0 +1,20 @@
+# Experiment B: VERL + Automatic Prefix Caching (APC)
+#
+# Enables prefix sharing within GRPO groups: the prompt KV is computed once
+# and reused across all N completions. System prompt prefix is also shared
+# across the entire batch.
+#
+# Expected: ~75% prefill reduction (N=4), no accuracy impact.
+
+defaults:
+  - base
+
+trainer:
+  experiment_name: experiment_b
+
+actor_rollout_ref:
+  rollout:
+    enable_prefix_caching: true    # <-- key difference from A
+    enforce_eager: false
+    kv_cache_dtype: auto
+    gpu_memory_utilization: 0.7

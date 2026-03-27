@@ -1,0 +1,17 @@
+# Experiment A: VERL Default Baseline
+#
+# Standard configuration — no KV cache optimisations.
+# BF16 KV cache, no prefix caching, eager mode.
+
+defaults:
+  - base
+
+trainer:
+  experiment_name: experiment_a
+
+actor_rollout_ref:
+  rollout:
+    enable_prefix_caching: false
+    enforce_eager: true            # disable CUDA graphs for clean baseline
+    kv_cache_dtype: auto           # BF16 (default)
+    gpu_memory_utilization: 0.7
