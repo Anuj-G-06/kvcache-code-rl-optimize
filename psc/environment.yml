@@ -1,0 +1,28 @@
+name: thinking-rl
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10
+  - pytorch
+  - pytorch-cuda=12.6
+  - pip
+  - pip:
+      - verl
+      - "vllm>=0.8.3"
+      - flash-attn
+      - "ray[default]"
+      - wandb
+      - rich
+      - "pydantic>=2"
+      - pyyaml
+      - python-dotenv
+      - "datasets>=3.0"
+      - "transformers>=4.47"
+      - hydra-core
+      - pandas
+      - pyarrow
+      - pytest
