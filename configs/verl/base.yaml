@@ -1,0 +1,104 @@
+# verl GRPO base config
+# Target: any NVIDIA GPU with >= 24 GB VRAM (Ada/Hopper recommended)
+#
+# Inherits verl's full default config via defaults list, then overrides
+# only what we need for our GRPO + custom reward setup.
+# Actual runs use CLI overrides via scripts/run_experiment.sh.
+
+defaults:
+  - /model_engine: dp
+  - /actor@actor_rollout_ref.actor: ${model_engine}_actor
+  - /data@data: legacy_data
+  - /ref@actor_rollout_ref.ref: ${model_engine}_ref
+  - /rollout@actor_rollout_ref.rollout: rollout
+  - /model@actor_rollout_ref.model: hf_model
+  - /critic@critic: ${model_engine}_critic
+  - /legacy_reward_impl
+  - /reward@reward: reward
+  - /algorithm@algorithm.rollout_correction: rollout_correction
+  - _self_
+
+# --- Our overrides ---
+
+algorithm:
+  adv_estimator: grpo
+  kl_ctrl:
+    kl_coef: 0.04
+  kl_penalty: kl
+
+data:
+  train_files: ./data/mbpp_train.parquet
+  val_files: null
+  max_prompt_length: 512
+  max_response_length: 512
+  train_batch_size: 32
+
+# Custom reward function (verl picks this up after config normalisation)
+custom_reward_function:
+  path: reward/thinking_reward.py
+  name: thinking_reward_function
+
+actor_rollout_ref:
+  hybrid_engine: true
+  model:
+    path: Qwen/Qwen2.5-Coder-3B-Instruct
+    enable_lora: true
+    lora_rank: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules:
+      - q_proj
+      - v_proj
+      - k_proj
+      - o_proj
+    enable_gradient_checkpointing: true
+
+  actor:
+    strategy: fsdp
+    optim:
+      lr: 5.0e-6
+      warmup_ratio: 0.1
+    ppo_mini_batch_size: 16
+    ppo_micro_batch_size_per_gpu: 4
+    use_kl_loss: true
+    kl_loss_coef: 0.04
+    clip_ratio: 0.2
+    fsdp_config:
+      param_offload: false
+      optimizer_offload: false
+
+  rollout:
+    name: vllm
+    n: 4
+    temperature: 1.0
+    top_p: 1.0
+    gpu_memory_utilization: 0.8
+    tensor_model_parallel_size: 1
+    enable_prefix_caching: false
+    enforce_eager: false
+    kv_cache_dtype: auto
+    log_prob_micro_batch_size_per_gpu: 8
+
+  ref:
+    log_prob_micro_batch_size_per_gpu: 8
+    fsdp_config:
+      param_offload: true
+
+trainer:
+  n_gpus_per_node: 4
+  nnodes: 1
+  total_epochs: 3
+  project_name: thinking-model-rl-code
+  experiment_name: base
+  logger:
+    - console
+    - wandb
+  save_freq: 20
+  test_freq: 10
+  max_actor_ckpt_to_keep: 5
+  val_before_train: true
+  resume_mode: auto
+
+resource_pool_manager:
+  mapping:
+    actor_rollout_ref: [0,1,2,3]

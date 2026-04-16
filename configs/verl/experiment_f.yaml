@@ -1,0 +1,26 @@
+# Experiment F: Full stack (multi-turn + APC + FP8)
+#
+# Tests composition of all optimizations. If E shows multi-turn helps
+# correctness and D shows APC+FP8 composes cleanly, F tests whether
+# they combine.
+
+defaults:
+  - base
+
+trainer:
+  experiment_name: experiment_f
+
+actor_rollout_ref:
+  rollout:
+    name: sglang
+    n: 4
+    enable_prefix_caching: true
+    enforce_eager: false
+    kv_cache_dtype: fp8_e4m3
+    gpu_memory_utilization: 0.85
+    multi_turn: true
+    max_turns: 5
+
+custom_reward_function:
+  path: reward/multi_turn_reward.py
+  name: multi_turn_thinking_reward

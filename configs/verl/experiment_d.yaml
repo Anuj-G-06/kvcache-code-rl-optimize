@@ -1,0 +1,17 @@
+# Experiment D: APC + FP8 (single-turn combined)
+#
+# Tests composition of prefix caching and FP8 KV quantization on the
+# same 3B model as A/B/C for apples-to-apples comparison.
+
+defaults:
+  - base
+
+trainer:
+  experiment_name: experiment_d
+
+actor_rollout_ref:
+  rollout:
+    enable_prefix_caching: true
+    enforce_eager: false
+    kv_cache_dtype: fp8_e4m3
+    gpu_memory_utilization: 0.85

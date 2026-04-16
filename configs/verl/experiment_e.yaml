@@ -1,0 +1,24 @@
+# Experiment E: SGLang multi-turn only (isolated)
+#
+# Tests the multi-turn rollout paradigm without other optimizations.
+# Uses multi_turn_reward.py with partial correctness scoring.
+
+defaults:
+  - base
+
+trainer:
+  experiment_name: experiment_e
+
+actor_rollout_ref:
+  rollout:
+    name: sglang
+    n: 4
+    enable_prefix_caching: false
+    enforce_eager: false
+    gpu_memory_utilization: 0.7
+    multi_turn: true
+    max_turns: 5
+
+custom_reward_function:
+  path: reward/multi_turn_reward.py
+  name: multi_turn_thinking_reward
