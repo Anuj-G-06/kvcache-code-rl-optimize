@@ -1,0 +1,11 @@
+{
+  "n_prompts": 499,
+  "mean_correctness_fraction": 0.655310621242485,
+  "pass_at_1_strict": 0.5851703406813628,
+  "answer_tag_rate": 0.9599198396793587,
+  "think_block_rate": 0.9979959919839679,
+  "extractable_code_rate": 1.0,
+  "checkpoint": "global_step_200",
+  "mean_response_tokens": 236.1202404809619,
+  "wall_seconds": 19.516217470169067
+}

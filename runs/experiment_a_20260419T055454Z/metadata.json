@@ -1,0 +1,14 @@
+{
+  "experiment": "experiment_a",
+  "run_id": "20260419T055454Z",
+  "steps": 500,
+  "git_sha": "03d455b",
+  "git_dirty": false,
+  "gpu_model": "NVIDIA L40S",
+  "vram_mb_per_gpu": 46068,
+  "n_gpus": 1,
+  "hostname": "ip-172-31-47-198",
+  "start_utc": "2026-04-19T05:55:00Z",
+  "end_utc": "2026-04-19T14:50:00Z",
+  "wall_seconds": 32100
+}

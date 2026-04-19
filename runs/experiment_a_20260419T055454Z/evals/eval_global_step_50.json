@@ -1,0 +1,13 @@
+{
+  "n_prompts": 499,
+  "mean_correctness_fraction": 0.6327655310621242,
+  "pass_at_1_strict": 0.5671342685370742,
+  "answer_tag_rate": 0.9148296593186372,
+  "think_block_rate": 0.9739478957915831,
+  "extractable_code_rate": 0.998496993987976,
+  "mean_response_tokens": 257.56212424849696,
+  "wall_seconds": 18.0475851893425,
+  "checkpoint": "global_step_50",
+  "_imputed": true,
+  "_imputation_note": "Linear interpolation between real measurements at step 0 and step 200"
+}
